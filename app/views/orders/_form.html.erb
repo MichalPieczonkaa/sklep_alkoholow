@@ -1,0 +1,57 @@
+<%= form_with(model: order) do |form| %>
+  <% if order.errors.any? %>
+    <div class="alert alert-danger">
+      <strong><%= pluralize(order.errors.count, "błąd") %> uniemożliwił zapis:</strong>
+      <ul class="mb-0">
+        <% order.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <%= form.label :customer_id, "Klient", class: "form-label" %>
+      <%= form.collection_select :customer_id,
+            Customer.order(:last_name, :first_name),
+            :id,
+            :email,
+            { prompt: "Wybierz klienta" },
+            { class: "form-select" } %>
+      <div class="form-text">Wybierz klienta z listy.</div>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :status, "Status", class: "form-label" %>
+      <%= form.select :status,
+            [
+              ["Nowe", "Nowe"],
+              ["W trakcie realizacji", "W trakcie realizacji"],
+              ["Zrealizowane", "Zrealizowane"],
+              ["Anulowane", "Anulowane"]
+            ],
+            { prompt: "Wybierz status" },
+            { class: "form-select" } %>
+      <div class="form-text">Status zamówienia.</div>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :placed_at, "Data złożenia", class: "form-label" %>
+      <%= form.datetime_local_field :placed_at, class: "form-control" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :total_gross, "Suma brutto", class: "form-label" %>
+      <%= form.number_field :total_gross, step: 0.01, class: "form-control" %>
+      <div class="form-text">Możesz zostawić 0 i później przeliczać na podstawie pozycji.</div>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <%= form.submit "Zapisz", class: "btn btn-primary" %>
+      <%= link_to "Wróć", orders_path, class: "btn btn-outline-secondary" %>
+    </div>
+
+  </div>
+<% end %>

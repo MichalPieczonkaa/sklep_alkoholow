@@ -1,0 +1,55 @@
+pl:
+  helpers:
+    submit:
+      create: "Utwórz %{model}"
+      update: "Zapisz %{model}"
+      submit: "Zapisz %{model}"
+
+  activerecord:
+    models:
+      product: "Produkt"
+      product_category: "Kategoria"
+      producer: "Producent"
+      tag: "Tag"
+      product_tag: "Powiązanie produkt-tag"
+      customer: "Klient"
+      order: "Zamówienie"
+      order_item: "Pozycja zamówienia"
+    attributes:
+      product:
+        name: "Nazwa"
+        description: "Opis"
+        image_url: "Adres zdjęcia (URL/ścieżka)"
+        price_gross: "Cena brutto"
+        vat_rate: "Stawka VAT [%]"
+        volume_ml: "Pojemność [ml]"
+        abv: "Alkohol [%]"
+        ean: "EAN"
+        stock: "Stan magazynowy"
+        product_category_id: "Kategoria"
+        producer_id: "Producent"
+      product_category:
+        name: "Nazwa"
+        description: "Opis"
+      producer:
+        name: "Nazwa"
+        country: "Kraj"
+        website: "Strona WWW"
+      tag:
+        name: "Nazwa"
+      customer:
+        email: "Email"
+        first_name: "Imię"
+        last_name: "Nazwisko"
+        birth_date: "Data urodzenia"
+      order:
+        status: "Status"
+        placed_at: "Data złożenia"
+        total_gross: "Suma brutto"
+        customer_id: "Klient"
+      order_item:
+        order_id: "Zamówienie"
+        product_id: "Produkt"
+        quantity: "Ilość"
+        unit_price_gross: "Cena jedn. brutto"
+        line_total_gross: "Wartość pozycji"

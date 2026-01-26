@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0"><%= @product.name %></h1>
+  <div class="d-flex gap-2">
+    <%= link_to "Wróć", products_path, class: "btn btn-outline-primary" %>
+    <%= link_to "Edytuj", edit_product_path(@product), class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <% if @product.image_url.present? %>
+    <img src="<%= @product.image_url %>"
+         class="card-img-top"
+         alt="<%= @product.name %>"
+         style="max-height: 420px; object-fit: cover;">
+  <% else %>
+    <div class="d-flex align-items-center justify-content-center bg-light" style="height: 260px;">
+      <span class="text-muted">Brak zdjęcia</span>
+    </div>
+  <% end %>
+
+  <div class="card-body">
+    <% if @product.description.present? %>
+      <p class="text-muted"><%= @product.description %></p>
+    <% end %>
+
+    <% if @product.tags.any? %>
+      <div class="mb-3">
+        <% @product.tags.order(:name).each do |tag| %>
+          <span class="badge text-bg-secondary me-1"><%= tag.name %></span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Kategoria:</strong> <%= @product.product_category&.name %></li>
+          <li class="list-group-item"><strong>Producent:</strong> <%= @product.producer&.name %></li>
+          <li class="list-group-item"><strong>EAN:</strong> <%= @product.ean %></li>
+          <li class="list-group-item"><strong>Stan magazynowy:</strong> <%= @product.stock %></li>
+        </ul>
+      </div>
+
+      <div class="col-md-6">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Cena brutto:</strong> <%= @product.price_gross %> zł</li>
+          <li class="list-group-item"><strong>Stawka VAT:</strong> <%= @product.vat_rate %> %</li>
+          <li class="list-group-item"><strong>Pojemność:</strong> <%= @product.volume_ml %> ml</li>
+          <li class="list-group-item"><strong>Alkohol:</strong> <%= @product.abv %> %</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+      <%= button_to "Usuń produkt",
+            @product,
+            method: :delete,
+            data: { turbo_confirm: "Na pewno chcesz usunąć produkt?" },
+            class: "btn btn-danger" %>
+    </div>
+  </div>
+</div>

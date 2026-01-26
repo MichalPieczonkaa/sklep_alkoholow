@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer: one
+  status: MyString
+  placed_at: 2026-01-26 15:10:24
+  total_gross: 9.99
+
+two:
+  customer: two
+  status: MyString
+  placed_at: 2026-01-26 15:10:24
+  total_gross: 9.99

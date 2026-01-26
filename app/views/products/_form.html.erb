@@ -1,0 +1,131 @@
+<%= form_with(model: product) do |form| %>
+  <% if product.errors.any? %>
+    <div class="alert alert-danger">
+      <strong><%= pluralize(product.errors.count, "błąd") %> uniemożliwił zapis:</strong>
+      <ul class="mb-0">
+        <% product.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+
+    <!-- Nazwa -->
+    <div class="col-md-6">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-control" %>
+    </div>
+
+    <!-- EAN -->
+    <div class="col-md-6">
+      <%= form.label :ean, class: "form-label" %>
+      <%= form.text_field :ean, class: "form-control" %>
+    </div>
+
+    <!-- Zdjęcie -->
+    <div class="col-12">
+      <%= form.label :image_url, class: "form-label" %>
+      <%= form.text_field :image_url,
+            class: "form-control",
+            placeholder: "np. /assets/wino.png albo https://..." %>
+    </div>
+
+    <!-- Opis -->
+    <div class="col-12">
+      <%= form.label :description, class: "form-label" %>
+      <%= form.textarea :description, class: "form-control", rows: 3 %>
+    </div>
+
+    <!-- Cena -->
+    <div class="col-md-4">
+      <%= form.label :price_gross, class: "form-label" %>
+      <%= form.number_field :price_gross, step: 0.01, class: "form-control" %>
+    </div>
+
+    <!-- VAT -->
+    <div class="col-md-4">
+      <%= form.label :vat_rate, class: "form-label" %>
+      <%= form.number_field :vat_rate, step: 0.01, class: "form-control" %>
+    </div>
+
+    <!-- Stan -->
+    <div class="col-md-4">
+      <%= form.label :stock, class: "form-label" %>
+      <%= form.number_field :stock, step: 1, class: "form-control" %>
+    </div>
+
+    <!-- Pojemność -->
+    <div class="col-md-4">
+      <%= form.label :volume_ml, class: "form-label" %>
+      <%= form.number_field :volume_ml, step: 1, class: "form-control" %>
+    </div>
+
+    <!-- Alkohol -->
+    <div class="col-md-4">
+      <%= form.label :abv, class: "form-label" %>
+      <%= form.number_field :abv, step: 0.01, class: "form-control" %>
+    </div>
+
+    <!-- Kategoria -->
+    <div class="col-md-6">
+      <%= form.label :product_category_id, class: "form-label" %>
+      <%= form.collection_select :product_category_id,
+            ProductCategory.order(:name),
+            :id, :name,
+            { prompt: "Wybierz kategorię" },
+            { class: "form-select" } %>
+    </div>
+
+    <!-- Producent -->
+    <div class="col-md-6">
+      <%= form.label :producer_id, class: "form-label" %>
+      <%= form.collection_select :producer_id,
+            Producer.order(:name),
+            :id, :name,
+            { prompt: "Wybierz producenta" },
+            { class: "form-select" } %>
+    </div>
+
+    <!-- TAGI -->
+    <div class="col-12">
+      <label class="form-label">Tagi</label>
+
+      <% if Tag.exists? %>
+        <div class="border rounded p-3">
+          <div class="row row-cols-1 row-cols-md-3 g-2">
+            <% Tag.order(:name).each do |tag| %>
+              <div class="col">
+                <div class="form-check">
+                  <%= check_box_tag "product[tag_ids][]",
+                                    tag.id,
+                                    product.tags.include?(tag),
+                                    id: "product_tag_ids_#{tag.id}",
+                                    class: "form-check-input" %>
+                  <%= label_tag "product_tag_ids_#{tag.id}",
+                                tag.name,
+                                class: "form-check-label" %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- pozwala zapisać produkt bez żadnych tagów -->
+        <%= hidden_field_tag "product[tag_ids][]", "" %>
+      <% else %>
+        <div class="alert alert-warning mb-0">
+          Brak tagów. Najpierw dodaj tagi w sekcji „Tagi”.
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Przyciski -->
+    <div class="col-12 d-flex gap-2 mt-3">
+      <%= form.submit "Zapisz", class: "btn btn-primary" %>
+      <%= link_to "Wróć", products_path, class: "btn btn-outline-secondary" %>
+    </div>
+
+  </div>
+<% end %>

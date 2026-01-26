@@ -1,0 +1,13 @@
+class CreateProductTags < ActiveRecord::Migration[8.0]
+  def change
+    create_table :product_tags do |t|
+      t.references :product, null: false, foreign_key: true
+      t.references :tag, null: false, foreign_key: true
+
+      t.timestamps
+    end
+
+    # indeks unikalny – jeden tag tylko raz dla danego produktu
+    add_index :product_tags, [:product_id, :tag_id], unique: true
+  end
+end

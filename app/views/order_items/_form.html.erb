@@ -1,0 +1,58 @@
+<%= form_with(model: order_item) do |form| %>
+  <% if order_item.errors.any? %>
+    <div class="alert alert-danger">
+      <strong><%= pluralize(order_item.errors.count, "błąd") %> uniemożliwił zapis:</strong>
+      <ul class="mb-0">
+        <% order_item.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <%= form.label :order_id, "Zamówienie", class: "form-label" %>
+      <%= form.collection_select :order_id,
+            Order.order(created_at: :desc),
+            :id,
+            :id,
+            { prompt: "Wybierz zamówienie" },
+            { class: "form-select" } %>
+      <div class="form-text">Wybierz ID zamówienia (możesz dopracować opis później).</div>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :product_id, "Produkt", class: "form-label" %>
+      <%= form.collection_select :product_id,
+            Product.order(:name),
+            :id,
+            :name,
+            { prompt: "Wybierz produkt" },
+            { class: "form-select" } %>
+      <div class="form-text">Cena zostanie pobrana automatycznie z produktu.</div>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :quantity, "Ilość", class: "form-label" %>
+      <%= form.number_field :quantity, step: 1, min: 1, class: "form-control" %>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Cena jedn. brutto</label>
+      <input class="form-control" value="<%= order_item.unit_price_gross %>" disabled>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Wartość pozycji</label>
+      <input class="form-control" value="<%= order_item.line_total_gross %>" disabled>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <%= form.submit "Zapisz", class: "btn btn-primary" %>
+      <%= link_to "Wróć", order_items_path, class: "btn btn-outline-secondary" %>
+    </div>
+
+  </div>
+<% end %>

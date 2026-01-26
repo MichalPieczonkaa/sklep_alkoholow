@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">Produkty</h1>
+  <%= link_to "Dodaj produkt", new_product_path, class: "btn btn-success" %>
+</div>
+
+<% if @products.present? %>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% @products.each do |product| %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <% if product.image_url.present? %>
+            <img src="<%= product.image_url %>" class="card-img-top" alt="<%= product.name %>"
+                 style="height: 220px; object-fit: cover;">
+          <% else %>
+            <div class="d-flex align-items-center justify-content-center bg-light" style="height: 220px;">
+              <span class="text-muted">Brak zdjęcia</span>
+            </div>
+          <% end %>
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title mb-1"><%= product.name %></h5>
+            <div class="text-muted small mb-2">
+              <%= product.product_category&.name %> • <%= product.producer&.name %>
+            </div>
+            <p class="card-text small flex-grow-1"><%= truncate(product.description.to_s, length: 120) %></p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <strong><%= product.price_gross %> zł</strong>
+              <span class="badge text-bg-secondary">Stan: <%= product.stock %></span>
+            </div>
+          </div>
+
+          <div class="card-footer bg-white d-flex gap-2">
+            <%= link_to "Podgląd", product, class: "btn btn-sm btn-outline-primary" %>
+            <%= link_to "Edytuj", edit_product_path(product), class: "btn btn-sm btn-outline-secondary" %>
+            <%= button_to "Usuń", product, method: :delete,
+                  data: { turbo_confirm: "Na pewno?" },
+                  class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="alert alert-info">Brak produktów w bazie.</div>
+<% end %>
